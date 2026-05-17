@@ -1,0 +1,32 @@
+{
+  "name": "japanese-nuance-app",
+  "version": "0.1.0",
+  "description": "An immersive, story-driven app that teaches intuition for Japanese language through emotional and contextual understanding.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve",
+    "build": "echo 'Static HTML project - no build needed'",
+    "test": "echo 'Tests coming soon'",
+    "deploy": "echo 'Deployment guide in docs/'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/japanese-nuance-app"
+  },
+  "keywords": [
+    "japanese",
+    "language-learning",
+    "nuance",
+    "immersive",
+    "educational-app",
+    "narrative-learning",
+    "intuition"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}

@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japanese Nuance - First Mentorship</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            background: linear-gradient(135deg, #f5f0e8 0%, #ede6d3 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .scene-header {
+            background: linear-gradient(135deg, #a8d5c4 0%, #7ec8b8 100%);
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .scene-header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .scene-header p {
+            font-size: 14px;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        .scene-content {
+            padding: 40px;
+        }
+
+        .character-intro {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .character-portrait {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e8d4c4 0%, #d4c4b0 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        .character-info h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+            color: #333;
+        }
+
+        .character-info p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .dialogue-box {
+            background: #f9f7f3;
+            border-left: 4px solid #a8d5c4;
+            padding: 16px;
+            margin-bottom: 24px;
+            border-radius: 8px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .dialogue-box.narration {
+            border-left-color: #c4b5a8;
+            background: #fdfaf5;
+            font-style: italic;
+            color: #666;
+        }
+
+        .speaker-name {
+            font-weight: 600;
+            color: #7ec8b8;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .challenge-prompt {
+            background: #fffbf7;
+            border: 2px solid #e8d4c4;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .challenge-prompt h3 {
+            font-size: 14px;
+            color: #7ec8b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .challenge-prompt p {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .choice-button {
+            background: white;
+            border: 2px solid #e0d4c4;
+            padding: 14px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .choice-button:hover {
+            border-color: #a8d5c4;
+            background: #f5f0e8;
+            transform: translateX(4px);
+        }
+
+        .choice-button.selected {
+            border-color: #7ec8b8;
+            background: #e8f4f0;
+        }
+
+        .japanese-text {
+            font-weight: 600;
+            color: #7ec8b8;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .english-translation {
+            font-size: 12px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .explanation-panel {
+            display: none;
+            background: #f0f8f6;
+            border: 2px solid #a8d5c4;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 20px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .explanation-panel.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .explanation-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d6b5f;
+        }
+
+        .checkmark {
+            font-size: 24px;
+        }
+
+        .tone-indicators {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .tone-tag {
+            background: white;
+            border: 1px solid #a8d5c4;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #2d6b5f;
+            font-weight: 500;
+        }
+
+        .explanation-section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-weight: 600;
+            color: #2d6b5f;
+            margin-bottom: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-content {
+            color: #444;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .wrong-answer-item {
+            background: white;
+            padding: 12px;
+            border-left: 3px solid #d4a574;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .wrong-answer-title {
+            font-weight: 600;
+            color: #d4a574;
+            margin-bottom: 4px;
+        }
+
+        .wrong-answer-text {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .audio-button {
+            background: #a8d5c4;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin: 16px 0;
+        }
+
+        .audio-button:hover {
+            background: #7ec8b8;
+            transform: translateY(-2px);
+        }
+
+        .continue-button {
+            background: #7ec8b8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .continue-button:hover {
+            background: #5fa89a;
+            transform: translateY(-2px);
+        }
+
+        .continue-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .scene-complete {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .scene-complete.show {
+            display: block;
+        }
+
+        .scene-complete h2 {
+            color: #2d6b5f;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .scene-complete p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .reset-button {
+            background: #a8d5c4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .reset-button:hover {
+            background: #7ec8b8;
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e8d4c4;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #a8d5c4;
+            transition: width 0.3s ease;
+        }
+
+        .hint-text {
+            font-size: 12px;
+            color: #999;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .cultural-note {
+            background: #fff9f3;
+            border: 1px solid #e8d4c4;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .cultural-note strong {
+            color: #d4a574;
+        }
+
+        @media (max-width: 600px) {
+            .scene-content {
+                padding: 24px;
+            }
+
+            .scene-header {
+                padding: 20px;
+            }
+
+            .scene-header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="scene-header">
+            <h1>First Mentorship Meeting</h1>
+            <p>Café Rendezvous • Tokyo • Spring</p>
+        </div>
+
+        <div class="scene-content" id="sceneContent">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <div class="character-intro">
+                <div class="character-portrait">👩‍🏫</div>
+                <div class="character-info">
+                    <h3>Tanaka Yuki (田中 ユキ)</h3>
+                    <p>Your new Japanese language mentor • Kind, patient, encouraging</p>
+                </div>
+            </div>
+
+            <div class="dialogue-box narration">
+                <p>You arrive at the café a few minutes early. The afternoon light filters through the windows, casting warm shadows across the wooden tables. You spot Tanaka-san at a small table by the window, a warm smile already on her face as she notices you.</p>
+            </div>
+
+            <!-- Challenge 1: Initial Greeting -->
+            <div class="challenge-section" data-challenge="1">
+                <div class="dialogue-box">
+                    <div class="speaker-name">Tanaka-san</div>
+                    <p>「やあ、来てくれたね。」</p>
+                </div>
+
+                <div class="challenge-prompt">
+                    <h3>Your Response</h3>
+                    <p>She greets you warmly and casually. How do you respond?</p>
+                    <div class="choices">
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">初めまして。よろしくお願いします。</div>
+                            <div class="english-translation">"It's my first time. I appreciate your help."</div>
+                        </button>
+                        <button class="choice-button" data-correct="true">
+                            <div class="japanese-text">こんにちは。今日はよろしくお願いします。</div>
+                            <div class="english-translation">"Hello. Thank you for meeting with me today."</div>
+                        </button>
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">お忙しいところ、ありがとうございました。</div>
+                            <div class="english-translation">"Thank you for taking time despite being busy."</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="explanation-panel">
+                    <div class="explanation-header">
+                        <span class="checkmark">✓</span>
+                        <span>Perfect Choice</span>
+                    </div>
+
+                    <div class="tone-indicators">
+                        <div class="tone-tag">Warm</div>
+                        <div class="tone-tag">Polite but natural</div>
+                        <div class="tone-tag">Matches her energy</div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why This Works</div>
+                        <div class="section-content">
+                            <strong>こんにちは</strong> matches her casual but kind tone. She already greeted you informally ("やあ"), so <strong>初めまして</strong> (first meeting) would be oddly formal. The addition of "today" (今日) acknowledges this specific moment with her—it feels personal, not generic.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Native Speaker Insight</div>
+                        <div class="section-content">
+                            This response shows you can read the room. Tanaka-san is being warm and approachable, and you're mirroring that appropriate level of friendliness while staying respectful. It says: "I appreciate this time with you, and I'm ready to learn."
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why the Other Answers Sound Odd</div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ 初めまして version</div>
+                            <div class="wrong-answer-text">Too formal. You've already exchanged emails. This sounds like you're meeting a stranger in a business setting, which makes the moment feel stiff. Also, you're responding to "やあ" (casual) with formality—it creates weird dissonance.</div>
+                        </div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ お忙しいところ version</div>
+                            <div class="wrong-answer-text">Excessively formal and over-apologetic. This is what you'd say to a CEO taking time for you. It transforms the café meeting into something transactional and makes Tanaka-san feel like you're burdening her, when she clearly wants to be here.</div>
+                        </div>
+                    </div>
+
+                    <button class="audio-button">🔊 Hear the natural response</button>
+
+                    <div class="cultural-note">
+                        <strong>Reading the Room:</strong> In Japanese culture, matching someone's energy level is crucial. When someone greets you casually (やあ), they're offering friendship. Responding too formally rejects that offer.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge 2: Compliment Response -->
+            <div class="challenge-section" data-challenge="2">
+                <div class="dialogue-box narration">
+                    <p>You both settle into your seats. Tanaka-san notices your Japanese textbook on the table.</p>
+                </div>
+
+                <div class="dialogue-box">
+                    <div class="speaker-name">Tanaka-san</div>
+                    <p>「毎日勉強しているんだ。偉いね。」</p>
+                    <p style="font-size: 12px; color: #999; margin-top: 6px;">"You study every day. That's impressive."</p>
+                </div>
+
+                <div class="challenge-prompt">
+                    <h3>Receiving the Compliment</h3>
+                    <p>How do you humbly receive her praise?</p>
+                    <div class="choices">
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">ありがとうございます。頑張ります。</div>
+                            <div class="english-translation">"Thank you. I'll do my best."</div>
+                        </button>
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">そうですね。でも、難しいです。</div>
+                            <div class="english-translation">"That's right. But it's difficult."</div>
+                        </button>
+                        <button class="choice-button" data-correct="true">
+                            <div class="japanese-text">いえいえ、まだまだです。田中さんのおかげです。</div>
+                            <div class="english-translation">"Oh no, I still have so much to learn. It's thanks to people like you."</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="explanation-panel">
+                    <div class="explanation-header">
+                        <span class="checkmark">✓</span>
+                        <span>Wonderfully Natural</span>
+                    </div>
+
+                    <div class="tone-indicators">
+                        <div class="tone-tag">Humble</div>
+                        <div class="tone-tag">Collaborative</div>
+                        <div class="tone-tag">Shows gratitude</div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why This Works</div>
+                        <div class="section-content">
+                            <strong>いえいえ</strong> (no, no) is the classic humble deflection in Japanese culture. Rather than simply accepting praise, you're softly rejecting it while affirming your commitment ("まだまだです" = "I still have so much to learn"). The addition of "田中さんのおかげです" (thanks to people like Tanaka-san) creates connection—you're crediting her support, which deepens the mentorship dynamic.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Native Speaker Insight</div>
+                        <div class="section-content">
+                            This response shows cultural literacy. In Japanese, receiving praise graciously means showing humility while also acknowledging collaboration. It's not false modesty—it's saying "I appreciate your role in my learning."
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why the Other Answers Sound Odd</div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ ありがとうございます version</div>
+                            <div class="wrong-answer-text">Too formal and corporate. This is what you'd say to a client. It also sounds like you're accepting her praise at face value, which is culturally awkward in Japan. Good compliments deserve a humble response, not a simple thanks.</div>
+                        </div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ そうですね version</div>
+                            <div class="wrong-answer-text">Self-pitying and dismissive. You're essentially saying "Yeah, but it sucks." This makes the conversation awkward and contradicts her kind observation. It's deflecting through negativity rather than through humble gratitude.</div>
+                        </div>
+                    </div>
+
+                    <button class="audio-button">🔊 Hear the natural response</button>
+
+                    <div class="cultural-note">
+                        <strong>The Compliment Dance:</strong> In Japanese culture, receiving a compliment is an art form. The goal is to humbly deflect while showing sincere appreciation for the person giving the compliment. This strengthens bonds.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge 3: Asking a Question -->
+            <div class="challenge-section" data-challenge="3">
+                <div class="dialogue-box narration">
+                    <p>You both order coffee. Tanaka-san mentions she studied abroad in Australia years ago.</p>
+                </div>
+
+                <div class="dialogue-box">
+                    <div class="speaker-name">Tanaka-san</div>
+                    <p>「オーストラリアに3年いました。」</p>
+                    <p style="font-size: 12px; color: #999; margin-top: 6px;">"I was in Australia for three years."</p>
+                </div>
+
+                <div class="challenge-prompt">
+                    <h3>Showing Genuine Interest</h3>
+                    <p>You want to learn more about her experience. What do you ask?</p>
+                    <div class="choices">
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">オーストラリアはどうですか？</div>
+                            <div class="english-translation">"How is Australia?"</div>
+                        </button>
+                        <button class="choice-button" data-correct="true">
+                            <div class="japanese-text">オーストラリアではどんなことが印象的でしたか？</div>
+                            <div class="english-translation">"What kind of things left an impression on you in Australia?"</div>
+                        </button>
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">オーストラリアに何をしに行ったんですか？</div>
+                            <div class="english-translation">"What did you go to Australia to do?"</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="explanation-panel">
+                    <div class="explanation-header">
+                        <span class="checkmark">✓</span>
+                        <span>Emotionally Intelligent</span>
+                    </div>
+
+                    <div class="tone-indicators">
+                        <div class="tone-tag">Curious</div>
+                        <div class="tone-tag">Respectful</div>
+                        <div class="tone-tag">Invites reflection</div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why This Works</div>
+                        <div class="section-content">
+                            <strong>印象的</strong> (memorable, impressive) shifts the question from a simple "what happened" to "what moved you?" This opens space for her to share something meaningful. It's more conversational and emotionally aware than just asking logistical details. It says: "I'm curious about your inner experience, not just facts."
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Native Speaker Insight</div>
+                        <div class="section-content">
+                            Skilled conversationalists in Japanese ask questions that invite depth. Instead of surface-level facts, you're asking about impressions, which creates more meaningful dialogue. This is the kind of question that makes someone feel truly heard.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why the Other Answers Sound Odd</div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ どうですか version</div>
+                            <div class="wrong-answer-text">Too vague and generic. "How is Australia?" is what you'd ask a travel website, not someone sharing a personal memory. It doesn't acknowledge that she's talking about *her experience*.</div>
+                        </div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ 何をしに version</div>
+                            <div class="wrong-answer-text">Functional but cold. This is asking about her objective/reason, which sounds like a form to fill out. It doesn't invite her to share what mattered emotionally or what changed her perspective.</div>
+                        </div>
+                    </div>
+
+                    <button class="audio-button">🔊 Hear the natural response</button>
+
+                    <div class="cultural-note">
+                        <strong>Asking with Depth:</strong> Japanese conversation rewards questions that show emotional intelligence. Asking "what impression did it leave" opens doors. Asking "what happened" closes them.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge 4: Expressing Gratitude Differently -->
+            <div class="challenge-section" data-challenge="4">
+                <div class="dialogue-box narration">
+                    <p>She shares a beautiful story about meeting locals and learning so much beyond language. The conversation feels deep already, and you realize how much she's helped you just in this first meeting.</p>
+                </div>
+
+                <div class="dialogue-box">
+                    <div class="speaker-name">You (thinking)</div>
+                    <p>"How can I express that I'm grateful for her time, her insights, and the way she makes me feel capable?"</p>
+                </div>
+
+                <div class="challenge-prompt">
+                    <h3>Expressing Deeper Gratitude</h3>
+                    <p>You want to thank her meaningfully—not just for agreeing to mentor, but for the energy and care she brings. What do you say?</p>
+                    <div class="choices">
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">本当にありがとうございました。</div>
+                            <div class="english-translation">"Thank you very much."</div>
+                        </button>
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">助かりました。</div>
+                            <div class="english-translation">"You really helped me out."</div>
+                        </button>
+                        <button class="choice-button" data-correct="true">
+                            <div class="japanese-text">こういう風に話してくれるから、もっと頑張ろうって思うんです。</div>
+                            <div class="english-translation">"The way you share like this makes me want to try harder."</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="explanation-panel">
+                    <div class="explanation-header">
+                        <span class="checkmark">✓</span>
+                        <span>Genuine & Vulnerable</span>
+                    </div>
+
+                    <div class="tone-indicators">
+                        <div class="tone-tag">Personal</div>
+                        <div class="tone-tag">Warm</div>
+                        <div class="tone-tag">Shows impact</div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why This Works</div>
+                        <div class="section-content">
+                            Instead of thanking her for what she *did*, you're expressing how she *affects you*. "こういう風に話してくれるから" (because you share this way) + "頑張ろうって思う" (makes me want to try harder) is vulnerable and real. It shifts gratitude from transactional ("thanks for your time") to relational ("you inspire me").
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Native Speaker Insight</div>
+                        <div class="section-content">
+                            This is the kind of thing that makes mentors feel their work *matters*. You're not performing gratitude—you're showing how her presence is changing your mindset. Native speakers recognize this as deeply authentic. It creates emotional bonds that last.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why the Other Answers Sound Odd</div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ 本当に版 (Very formal gratitude)</div>
+                            <div class="wrong-answer-text">Polite and standard, but emotionally flat. It's the kind of generic thanks you'd give any professional. After such a meaningful conversation, it feels like you weren't really listening or connecting.</div>
+                        </div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ 助かりました (Helpful rescue)</div>
+                            <div class="wrong-answer-text">Sounds utilitarian. You're treating her mentorship like a rescue service ("you saved me!") rather than a relationship. It reduces her role to solving a problem, missing the emotional depth of what she shared.</div>
+                        </div>
+                    </div>
+
+                    <button class="audio-button">🔊 Hear the natural response</button>
+
+                    <div class="cultural-note">
+                        <strong>Gratitude vs. Connection:</strong> Japanese has many ways to say thanks. The deepest form isn't always the most formal. Sometimes it's vulnerability—showing how someone's presence changed you.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge 5: Reacting to New Information -->
+            <div class="challenge-section" data-challenge="5">
+                <div class="dialogue-box narration">
+                    <p>Tanaka-san mentions that she's been mentoring language learners for 10 years, and this is one of her favorite parts of her week.</p>
+                </div>
+
+                <div class="dialogue-box">
+                    <div class="speaker-name">Tanaka-san</div>
+                    <p>「学生さんと話すのが、一番楽しいんです。」</p>
+                    <p style="font-size: 12px; color: #999; margin-top: 6px;">"Talking with learners is the most fun for me."</p>
+                </div>
+
+                <div class="challenge-prompt">
+                    <h3>Genuine Reaction</h3>
+                    <p>You're touched by this. How do you respond authentically?</p>
+                    <div class="choices">
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">そうなんですか。楽しいんですね。</div>
+                            <div class="english-translation">"Oh really? That's great."</div>
+                        </button>
+                        <button class="choice-button" data-correct="true">
+                            <div class="japanese-text">いいですね。そういう気持ちで接してくれるから、こっちも頑張れるんだと思います。</div>
+                            <div class="english-translation">"That's beautiful. Because you approach it with that spirit, I feel like I can try my best too."</div>
+                        </button>
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">分かります。私も楽しいです。</div>
+                            <div class="english-translation">"I understand. I'm having fun too."</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="explanation-panel">
+                    <div class="explanation-header">
+                        <span class="checkmark">✓</span>
+                        <span>Emotionally Perceptive</span>
+                    </div>
+
+                    <div class="tone-indicators">
+                        <div class="tone-tag">Appreciative</div>
+                        <div class="tone-tag">Vulnerable</div>
+                        <div class="tone-tag">Creates reciprocity</div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why This Works</div>
+                        <div class="section-content">
+                            You're not just saying "nice" (いいですね). You're showing you understand the *significance* of what she said. "そういう気持ちで接してくれるから" (because you approach it with that feeling) acknowledges her passion. "こっちも頑張れる" (it helps me try too) shows reciprocal energy. This creates a real mentorship dynamic where both people lift each other up.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Native Speaker Insight</div>
+                        <div class="section-content">
+                            This is sophisticated emotional communication. You're not just responding to her words—you're reflecting back what you understand about *why* her passion matters, and showing how it affects you. This builds trust quickly.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why the Other Answers Sound Odd</div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ そうなんですか version</div>
+                            <div class="wrong-answer-text">Surface-level acknowledgment. It's like nodding politely. You're not engaging with what she actually said—that her joy in teaching is real and meaningful. It feels like you're just going through conversational motions.</div>
+                        </div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ 分かります version</div>
+                            <div class="wrong-answer-text">Makes it about you rather than her. She was sharing something deep about her passion, and you pivoted to "I'm having fun too." It subtly deflects from genuine acknowledgment of her feelings.</div>
+                        </div>
+                    </div>
+
+                    <button class="audio-button">🔊 Hear the natural response</button>
+
+                    <div class="cultural-note">
+                        <strong>Mirror & Affirm:</strong> In Japanese conversation, the deepest responses show you've truly understood someone's emotional reality. Mirror back what they've shared, and show how it affects you. This creates bonding.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge 6: Scheduling Next Meeting -->
+            <div class="challenge-section" data-challenge="6">
+                <div class="dialogue-box narration">
+                    <p>Two hours have passed. The afternoon light has shifted. You both realize how quickly time went. Tanaka-san glances at her watch, and you sense the meeting is naturally coming to a close.</p>
+                </div>
+
+                <div class="dialogue-box">
+                    <div class="speaker-name">Tanaka-san</div>
+                    <p>「次はいつがいいですか？」</p>
+                    <p style="font-size: 12px; color: #999; margin-top: 6px;">"When works for next time?"</p>
+                </div>
+
+                <div class="challenge-prompt">
+                    <h3>Responding with Consideration</h3>
+                    <p>You want to show you value her time while also being flexible. How do you answer?</p>
+                    <div class="choices">
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">いつでもいいです。</div>
+                            <div class="english-translation">"Anytime is fine."</div>
+                        </button>
+                        <button class="choice-button" data-correct="true">
+                            <div class="japanese-text">田中さんの都合がいい時でいいです。毎週でも大丈夫です。</div>
+                            <div class="english-translation">"Whatever works for you is fine. Even weekly is okay with me."</div>
+                        </button>
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">来週の同じ時間はどうですか？</div>
+                            <div class="english-translation">"How about next week at this same time?"</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="explanation-panel">
+                    <div class="explanation-header">
+                        <span class="checkmark">✓</span>
+                        <span>Considerate & Committed</span>
+                    </div>
+
+                    <div class="tone-indicators">
+                        <div class="tone-tag">Respectful</div>
+                        <div class="tone-tag">Eager</div>
+                        <div class="tone-tag">Flexible</div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why This Works</div>
+                        <div class="section-content">
+                            You're prioritizing her schedule ("田中さんの都合") while also showing genuine enthusiasm ("毎週でも大丈夫" = even weekly is okay). This says: "Your time matters most to me, and I'm committed enough to meet regularly." It's the balance of respect and eagerness that makes it authentic.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Native Speaker Insight</div>
+                        <div class="section-content">
+                            In Japanese culture, mentorship is mutual. By suggesting weekly meetings and prioritizing her schedule, you're signaling serious commitment. This isn't casual—you're saying "I want to invest in this relationship." Mentors respond deeply to this kind of dedication.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why the Other Answers Sound Odd</div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ いつでもいいです version</div>
+                            <div class="wrong-answer-text">Too passive. You're essentially saying "I don't really care when," which actually sounds disrespectful. It makes her feel like her time doesn't matter to you, and removes her sense of control over scheduling.</div>
+                        </div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ 来週版 (Proposing specific time)</div>
+                            <div class="wrong-answer-text">Assumes she'll want to meet weekly and at the same time. While not terrible, it's presumptuous and doesn't show enough respect for her schedule. It puts the burden back on her to reject or adjust.</div>
+                        </div>
+                    </div>
+
+                    <button class="audio-button">🔊 Hear the natural response</button>
+
+                    <div class="cultural-note">
+                        <strong>The Art of Scheduling:</strong> In Japanese mentorship culture, showing flexibility with someone's schedule while demonstrating commitment to regular meetings is key. It says: "You matter. Your time matters. I'm reliable."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenge 7: Final Goodbye -->
+            <div class="challenge-section" data-challenge="7">
+                <div class="dialogue-box narration">
+                    <p>You exchange contact info. Standing up to leave, you want to express something that captures not just gratitude, but anticipation for your next meeting. The connection feels real.</p>
+                </div>
+
+                <div class="challenge-prompt">
+                    <h3>Meaningful Farewell</h3>
+                    <p>What do you say as you're leaving?</p>
+                    <div class="choices">
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">今日はありがとうございました。</div>
+                            <div class="english-translation">"Thank you for today."</div>
+                        </button>
+                        <button class="choice-button" data-correct="true">
+                            <div class="japanese-text">今日は本当に楽しかった。また来週。</div>
+                            <div class="english-translation">"Today was really fun. See you next week."</div>
+                        </button>
+                        <button class="choice-button" data-correct="false">
+                            <div class="japanese-text">申し訳ありません。お時間をありがとうございました。</div>
+                            <div class="english-translation">"I'm sorry for taking your time. Thank you."</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="explanation-panel">
+                    <div class="explanation-header">
+                        <span class="checkmark">✓</span>
+                        <span>Natural & Warm</span>
+                    </div>
+
+                    <div class="tone-indicators">
+                        <div class="tone-tag">Genuine</div>
+                        <div class="tone-tag">Warm</div>
+                        <div class="tone-tag">Forward-looking</div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why This Works</div>
+                        <div class="section-content">
+                            "本当に楽しかった" (it was really fun) is specific and emotional. Instead of generic politeness, you're expressing actual joy. "また来週" (see you next week) looks forward—it's not goodbye, it's "until next time." This is how people end connections they genuinely value. It's warm without being overly formal.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Native Speaker Insight</div>
+                        <div class="section-content">
+                            This captures the spirit of beginning a real mentorship. You're not performing gratitude—you're expressing authentic joy and showing that you're already looking forward to the next meeting. Tanaka-san will remember this moment warmly.
+                        </div>
+                    </div>
+
+                    <div class="explanation-section">
+                        <div class="section-title">Why the Other Answers Sound Odd</div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ ありがとうございました version</div>
+                            <div class="wrong-answer-text">Overly formal and transactional. It's like you're a client leaving a business meeting. After two hours of genuine connection, defaulting to maximum politeness feels like you're suddenly pulling away emotionally.</div>
+                        </div>
+                        <div class="wrong-answer-item">
+                            <div class="wrong-answer-title">❌ 申し訳ありません version</div>
+                            <div class="wrong-answer-text">Apologetic and self-diminishing. You're literally apologizing for taking her time, which contradicts everything that just happened. She said this was her favorite part of her week! This response suggests you didn't believe her.</div>
+                        </div>
+                    </div>
+
+                    <button class="audio-button">🔊 Hear the natural response</button>
+
+                    <div class="cultural-note">
+                        <strong>Ending Well:</strong> The way you end a conversation matters. If you end warmly and genuinely, people remember the entire interaction more fondly. Saying "楽しかった" (it was fun) is the emotional truth, not just politeness.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scene-complete" id="sceneComplete">
+            <h2>Scene Complete ✨</h2>
+            <p>
+                You've navigated this first mentorship meeting beautifully. More importantly, you understand something deeper about Japanese: it's not just about grammar and vocabulary—it's about reading emotional contexts, matching energy, and expressing genuine connection.
+            </p>
+            <p style="margin-bottom: 12px; font-style: italic; color: #999;">
+                Throughout this scene, you made choices that build real relationships. This is how Japanese intuition develops—through thousands of moments where you choose expressions that *feel* right because you understand the emotional landscape.
+            </p>
+            <button class="reset-button" onclick="resetScene()">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        let currentChallenge = 0;
+        const totalChallenges = 7;
+
+        document.querySelectorAll('.choice-button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.parentElement.querySelector('.choice-button.selected')) {
+                    return; // Already answered
+                }
+
+                this.classList.add('selected');
+                const isCorrect = this.dataset.correct === 'true';
+                
+                // Show explanation
+                const section = this.closest('.challenge-section');
+                const explanation = section.querySelector('.explanation-panel');
+                explanation.classList.add('show');
+
+                // Move to next challenge after delay
+                setTimeout(() => {
+                    currentChallenge++;
+                    updateProgress();
+                    scrollToNextChallenge();
+                }, 2000);
+            });
+        });
+
+        function updateProgress() {
+            const progress = (currentChallenge / totalChallenges) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            if (currentChallenge >= totalChallenges) {
+                setTimeout(() => {
+                    document.getElementById('sceneContent').style.display = 'none';
+                    document.getElementById('sceneComplete').classList.add('show');
+                }, 1500);
+            }
+        }
+
+        function scrollToNextChallenge() {
+            if (currentChallenge < totalChallenges) {
+                const nextSection = document.querySelector(`[data-challenge="${currentChallenge + 1}"]`);
+                if (nextSection) {
+                    nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        function resetScene() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>

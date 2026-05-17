@@ -1,0 +1,247 @@
+{
+  "scenarios": [
+    {
+      "id": "first-mentorship",
+      "title": "First Mentorship Meeting",
+      "setting": "café",
+      "location": "Tokyo",
+      "time": "spring afternoon",
+      "characters": [
+        {
+          "id": "tanaka-yuki",
+          "name": "Tanaka Yuki (田中 ユキ)",
+          "role": "mentor",
+          "personality": "warm, patient, encouraging",
+          "speechStyle": "casual but kind",
+          "portrait": "👩‍🏫"
+        }
+      ],
+      "emotionalTheme": "connection, vulnerability, mutual respect",
+      "learnerRelationship": "stranger → acquaintance",
+      "challenges": [
+        {
+          "id": "ch1-greeting",
+          "sequence": 1,
+          "type": "response",
+          "context": "Initial greeting - mentor is casual and warm",
+          "correctAnswer": {
+            "japanese": "こんにちは。今日はよろしくお願いします。",
+            "english": "Hello. Thank you for meeting with me today.",
+            "explanation": "Matches her casual warmth while staying respectful. 今日 acknowledges THIS moment.",
+            "toneIndicators": ["warm", "polite but natural", "matches energy"],
+            "whyNatural": "Reads the room and responds proportionally"
+          },
+          "wrongAnswers": [
+            {
+              "japanese": "初めまして。よろしくお願いします。",
+              "english": "It's my first time. I appreciate your help.",
+              "problem": "too formal",
+              "whyAwkward": "Contradicts casual greeting (やあ). Business meeting energy.",
+              "soundsLike": "textbook politeness"
+            },
+            {
+              "japanese": "お忙しいところ、ありがとうございました。",
+              "english": "Thank you for taking time despite being busy.",
+              "problem": "excessively formal",
+              "whyAwkward": "Over-apologetic, makes moment feel transactional",
+              "soundsLike": "corporate, distant"
+            }
+          ],
+          "culturalNote": "Matching someone's energy level is crucial. Casual greeting + formal response = rejection."
+        },
+        {
+          "id": "ch2-compliment",
+          "sequence": 2,
+          "type": "response",
+          "context": "Mentor notices daily study, gives compliment",
+          "correctAnswer": {
+            "japanese": "いえいえ、まだまだです。田中さんのおかげです。",
+            "english": "Oh no, I still have so much to learn. It's thanks to people like you.",
+            "explanation": "Humble deflection (いえいえ) + shows growth mindset (まだまだです) + credits her support.",
+            "toneIndicators": ["humble", "collaborative", "shows gratitude"],
+            "whyNatural": "Shows cultural literacy in receiving compliments"
+          },
+          "wrongAnswers": [
+            {
+              "japanese": "ありがとうございます。頑張ります。",
+              "english": "Thank you. I'll do my best.",
+              "problem": "too formal",
+              "whyAwkward": "Corporate tone. Also accepts praise at face value, which is culturally awkward.",
+              "soundsLike": "stiff, impersonal"
+            },
+            {
+              "japanese": "そうですね。でも、難しいです。",
+              "english": "That's right. But it's difficult.",
+              "problem": "self-pitying",
+              "whyAwkward": "Deflects through negativity instead of humble gratitude",
+              "soundsLike": "dismissive, unwilling"
+            }
+          ],
+          "culturalNote": "Receiving compliments in Japanese requires humble deflection while affirming the complimenter's kindness."
+        },
+        {
+          "id": "ch3-question",
+          "sequence": 3,
+          "type": "question",
+          "context": "Mentor mentions studying abroad in Australia for 3 years",
+          "correctAnswer": {
+            "japanese": "オーストラリアではどんなことが印象的でしたか？",
+            "english": "What kind of things left an impression on you in Australia?",
+            "explanation": "Asks about impressions (印象的) not just facts. Opens space for meaningful reflection.",
+            "toneIndicators": ["curious", "respectful", "invites depth"],
+            "whyNatural": "Shows emotional intelligence in conversation"
+          },
+          "wrongAnswers": [
+            {
+              "japanese": "オーストラリアはどうですか？",
+              "english": "How is Australia?",
+              "problem": "too vague",
+              "whyAwkward": "What you'd ask a travel website, not someone sharing a memory",
+              "soundsLike": "generic, dismissive"
+            },
+            {
+              "japanese": "オーストラリアに何をしに行ったんですか？",
+              "english": "What did you go to Australia to do?",
+              "problem": "functional but cold",
+              "whyAwkward": "Asks objective/reason, not emotional impact or personal growth",
+              "soundsLike": "form-filling, transactional"
+            }
+          ],
+          "culturalNote": "Skilled conversationalists ask questions that invite depth, not surface facts."
+        },
+        {
+          "id": "ch4-gratitude",
+          "sequence": 4,
+          "type": "response",
+          "context": "After mentor shares meaningful story about personal growth abroad",
+          "correctAnswer": {
+            "japanese": "こういう風に話してくれるから、もっと頑張ろうって思うんです。",
+            "english": "The way you share like this makes me want to try harder.",
+            "explanation": "Not thanking her for what she did, but expressing how she affects you. Vulnerable and real.",
+            "toneIndicators": ["personal", "warm", "shows impact"],
+            "whyNatural": "Shifts gratitude from transactional to relational"
+          },
+          "wrongAnswers": [
+            {
+              "japanese": "本当にありがとうございました。",
+              "english": "Thank you very much.",
+              "problem": "emotionally flat",
+              "whyAwkward": "Generic politeness after meaningful moment feels disconnected",
+              "soundsLike": "formal, distant"
+            },
+            {
+              "japanese": "助かりました。",
+              "english": "You really helped me out.",
+              "problem": "utilitarian",
+              "whyAwkward": "Treats mentorship like a rescue service, not a relationship",
+              "soundsLike": "transactional, unfeeling"
+            }
+          ],
+          "culturalNote": "The deepest form of gratitude shows how someone's presence changed your mindset, not just their actions."
+        },
+        {
+          "id": "ch5-reaction",
+          "sequence": 5,
+          "type": "response",
+          "context": "Mentor says teaching learners is her favorite part of the week",
+          "correctAnswer": {
+            "japanese": "いいですね。そういう気持ちで接してくれるから、こっちも頑張れるんだと思います。",
+            "english": "That's beautiful. Because you approach it with that spirit, I feel like I can try my best too.",
+            "explanation": "Shows you understand the significance. Mirrors back her passion + shows reciprocal energy.",
+            "toneIndicators": ["appreciative", "vulnerable", "creates reciprocity"],
+            "whyNatural": "Emotionally perceptive communication builds trust"
+          },
+          "wrongAnswers": [
+            {
+              "japanese": "そうなんですか。楽しいんですね。",
+              "english": "Oh really? That's great.",
+              "problem": "surface-level",
+              "whyAwkward": "You're not engaging with what she said. Just polite nodding.",
+              "soundsLike": "dismissive, going through motions"
+            },
+            {
+              "japanese": "分かります。私も楽しいです。",
+              "english": "I understand. I'm having fun too.",
+              "problem": "self-pivoting",
+              "whyAwkward": "Makes it about you, deflects from acknowledging her feelings",
+              "soundsLike": "me-focused, avoidant"
+            }
+          ],
+          "culturalNote": "Mirror and affirm creates emotional bonds. Reflect back what they've shared, show how it affects you."
+        },
+        {
+          "id": "ch6-scheduling",
+          "sequence": 6,
+          "type": "response",
+          "context": "Mentor asks when would be good for next meeting",
+          "correctAnswer": {
+            "japanese": "田中さんの都合がいい時でいいです。毎週でも大丈夫です。",
+            "english": "Whatever works for you is fine. Even weekly is okay with me.",
+            "explanation": "Prioritizes her schedule while showing genuine eagerness for commitment.",
+            "toneIndicators": ["respectful", "eager", "flexible"],
+            "whyNatural": "Balance of respect + enthusiasm signals serious commitment"
+          },
+          "wrongAnswers": [
+            {
+              "japanese": "いつでもいいです。",
+              "english": "Anytime is fine.",
+              "problem": "too passive",
+              "whyAwkward": "Makes her feel her time doesn't matter to you",
+              "soundsLike": "disinterested, careless"
+            },
+            {
+              "japanese": "来週の同じ時間はどうですか？",
+              "english": "How about next week at this same time?",
+              "problem": "presumptuous",
+              "whyAwkward": "Assumes she wants weekly + doesn't show enough respect for her schedule",
+              "soundsLike": "controlling, inconsiderate"
+            }
+          ],
+          "culturalNote": "Show flexibility with someone's schedule while demonstrating commitment to regular meetings."
+        },
+        {
+          "id": "ch7-farewell",
+          "sequence": 7,
+          "type": "response",
+          "context": "Saying goodbye after the meeting",
+          "correctAnswer": {
+            "japanese": "今日は本当に楽しかった。また来週。",
+            "english": "Today was really fun. See you next week.",
+            "explanation": "Specific emotional truth (楽しかった) instead of generic gratitude. Forward-looking.",
+            "toneIndicators": ["genuine", "warm", "forward-looking"],
+            "whyNatural": "Captures joy + anticipation, not obligation"
+          },
+          "wrongAnswers": [
+            {
+              "japanese": "今日はありがとうございました。",
+              "english": "Thank you for today.",
+              "problem": "overly formal",
+              "whyAwkward": "After connection, defaulting to maximum politeness feels like pulling away emotionally",
+              "soundsLike": "transactional, cold"
+            },
+            {
+              "japanese": "申し訳ありません。お時間をありがとうございました。",
+              "english": "I'm sorry for taking your time. Thank you.",
+              "problem": "self-diminishing",
+              "whyAwkward": "Apologizes for taking her time when she said this was her favorite part of the week",
+              "soundsLike": "rejecting, disbelieving"
+            }
+          ],
+          "culturalNote": "End warmly and genuinely. Saying what you actually felt (楽しかった) is more meaningful than politeness."
+        }
+      ],
+      "storyArc": [
+        "Nervous arrival → Warm greeting",
+        "Compliment acknowledged with humility",
+        "Genuine curiosity about mentor's background",
+        "Understanding her passion + vulnerability",
+        "Recognition of reciprocal energy",
+        "Commitment to next meeting",
+        "Authentic connection established"
+      ],
+      "relationshipProgress": "Stranger → Acquaintance",
+      "characterDevelopment": "Tanaka-san: Approachable, passionate about teaching, patient with learner journey",
+      "learnerEmotionalArc": "Nervousness → Comfort → Genuine connection"
+    }
+  ]
+}
